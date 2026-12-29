@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handwriting to Font</title>
+    <meta
+      name="description"
+      content="Write the alphabet once on paper, take a photo and get a font of your own hand."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round'%3E%3Cpath stroke='%233b57c9' d='M0 25h32M0 9h32'/%3E%3Cpath stroke='%2317120f' stroke-width='3.4' d='M20 10C11 6 6 14 8 21c3 8 11 1 13-11 0 8-1 14 5 13'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Handwriting to Font</h1>
+      <p>Write the alphabet once on paper. Type with it forever.</p>
+      <a href="https://github.com/speedyjohn/handwriting-to-font">Source</a>
+    </header>
+
+    <main>
+      <section id="specimen" aria-label="Try the font">
+        <textarea id="text" spellcheck="false" aria-label="Text in your handwriting"></textarea>
+        <p id="missing" aria-live="polite" hidden></p>
+        <div class="tools">
+          <div class="cells" role="group" aria-label="Sample text">
+            <button type="button" data-sample="en">English</button>
+            <button type="button" data-sample="ru" lang="ru">Русский</button>
+            <button type="button" data-sample="kk" lang="kk">Қазақша</button>
+          </div>
+          <label class="slider">
+            <span>Size</span>
+            <input id="size" type="range" min="18" max="140" step="1" />
+            <output id="size-text" for="size"></output>
+          </label>
+          <label class="slider">
+            <span>Spacing</span>
+            <input id="gap" type="range" min="-40" max="120" step="5" value="0" />
+            <output id="gap-text" for="gap"></output>
+          </label>
+        </div>
+      </section>
+
+      <form id="panel">
+        <section id="status" aria-live="polite">
+          <p id="figure"></p>
+          <p id="message"></p>
+        </section>
+
+        <ol>
+          <li>
+            <h2>Print the sheets</h2>
+            <p>One for Latin, one for Russian and Kazakh. Take the ones you need.</p>
+            <a class="button" href="/api/sheets.pdf" target="_blank" rel="noopener">Open the PDF</a>
+          </li>
+          <li>
+            <h2>Fill them in, take photos</h2>
+            <p>A dark pen, a flat table and good light.</p>
+            <button id="open" class="button primary" type="button">Open photos</button>
+            <p class="or">
+              No printer? <button id="draw" class="link" type="button">Draw on the screen</button>
+            </p>
+          </li>
+          <li>
+            <h2>Take your font</h2>
+            <label for="name">Its name</label>
+            <input id="name" type="text" placeholder="My Hand" maxlength="40" autocomplete="off" />
+            <button id="save" class="button" type="submit">Download .ttf</button>
+          </li>
+        </ol>
+      </form>
+    </main>
+
+    <section id="letters">
+      <div class="heading">
+        <h2>Every letter</h2>
+        <p id="hint">Choose one to look at it closer or to draw it again.</p>
+        <div id="sheets"></div>
+        <button id="reset" class="link" type="button" hidden>Back to the example</button>
+      </div>
+      <div id="chart"></div>
+    </section>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+      <div class="bar">
+        <h2 id="editor-title"></h2>
+        <button id="close" class="link" type="button">Close</button>
+      </div>
+      <div id="pad">
+        <svg id="shape" viewBox="0 0 1662.5 1662.5" aria-hidden="true"></svg>
+        <canvas id="ink" width="760" height="760" aria-label="Draw the letter here"></canvas>
+      </div>
+      <p id="editor-message" aria-live="polite"></p>
+      <div class="row">
+        <button id="remove" class="button" type="button">Remove</button>
+        <button id="keep" class="button primary" type="button">Save and go on</button>
+      </div>
+      <div class="row">
+        <button id="previous" class="link" type="button">Previous</button>
+        <button id="next" class="link" type="button">Next</button>
+      </div>
+    </dialog>
+
+    <input id="files" type="file" accept="image/*" multiple hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

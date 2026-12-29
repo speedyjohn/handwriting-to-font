@@ -1,0 +1,526 @@
+/* Hallmark: Specimen theme, app screen */
+:root {
+  --paper: oklch(96.5% 0.016 82);
+  --paper-2: oklch(93.5% 0.02 80);
+  --ink: oklch(17% 0.012 60);
+  --ink-2: oklch(28% 0.014 60);
+  --muted: oklch(49% 0.014 65);
+  --rule: oklch(80% 0.018 75);
+  --rule-2: oklch(66% 0.02 72);
+  --blue: oklch(45% 0.18 262);
+  --guide: oklch(55% 0.16 262 / 0.5);
+  --guide-2: oklch(55% 0.16 262 / 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.6vw, 40px) 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 15px/1.5 "Geist Variable",
+    system-ui,
+    sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 24px;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+h1 {
+  font:
+    400 34px/1.02 "Bodoni Moda Variable",
+    Georgia,
+    serif;
+  font-variation-settings: "opsz" 36;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  flex: 1;
+  color: var(--muted);
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+a,
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline 1px var(--blue);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+a:hover,
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: 24px;
+}
+
+#specimen {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The ruled lines move together with the text. */
+#text {
+  flex: 1;
+  width: 100%;
+  min-height: 420px;
+  padding: 0 12px;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  outline-offset: 4px;
+  background:
+    linear-gradient(var(--guide) 0 1px, transparent 0) 0 var(--base) / 100% var(--line) local,
+    linear-gradient(var(--guide-2) 0 1px, transparent 0) 0 calc(var(--base) - var(--x-height)) / 100%
+      var(--line) local;
+  color: var(--ink);
+}
+
+#missing {
+  padding-top: 10px;
+  color: var(--muted);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.cells {
+  display: flex;
+  border: 1px solid var(--ink);
+}
+
+.cells button {
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cells button + button {
+  border-left: 1px solid var(--ink);
+}
+
+.cells button:hover {
+  background: var(--paper-2);
+}
+
+.slider {
+  display: grid;
+  flex: 1 1 200px;
+  grid-template-columns: auto minmax(60px, 1fr) 46px;
+  gap: 12px;
+  align-items: center;
+}
+
+.slider output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(var(--rule-2), var(--rule-2)) center / 100% 1px no-repeat;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  appearance: none;
+  background: var(--ink);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+#status {
+  min-height: 118px;
+}
+
+#figure {
+  font:
+    400 40px/1.1 "Bodoni Moda Variable",
+    Georgia,
+    serif;
+  font-variation-settings: "opsz" 36;
+  letter-spacing: -0.02em;
+}
+
+#message {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+li {
+  position: relative;
+  padding: 14px 0 18px 28px;
+  border-top: 1px solid var(--rule);
+  counter-increment: step;
+}
+
+li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+li p,
+li label {
+  color: var(--muted);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+
+.button.primary,
+.own #save {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button.primary:hover:not(:disabled),
+.own #save:hover:not(:disabled) {
+  background: var(--ink-2);
+}
+
+/* One dark button at a time: with letters of your own the next step is the font. */
+.own #open {
+  background: transparent;
+  color: var(--ink);
+}
+
+.own #open:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.or {
+  margin-top: 8px;
+}
+
+li label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+#name {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+#name::placeholder {
+  color: var(--muted);
+}
+
+#letters {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 3px double var(--rule-2);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  margin-bottom: 14px;
+}
+
+#hint {
+  flex: 1;
+  color: var(--muted);
+}
+
+#sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+#sheets a {
+  color: inherit;
+}
+
+figure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+figure img,
+figure i {
+  width: 36px;
+  height: 48px;
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+  object-fit: cover;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.grid + .grid {
+  margin-top: 20px;
+}
+
+.grid button {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.grid button span {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.grid button svg {
+  display: block;
+  width: 100%;
+  fill: currentcolor;
+}
+
+.grid button.empty {
+  background: var(--paper-2);
+}
+
+.grid button:hover,
+.grid button:hover span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.grid button:focus-visible {
+  z-index: 1;
+  outline-offset: 0;
+}
+
+dialog {
+  width: min(440px, 100vw - 24px);
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: oklch(17% 0.012 60 / 0.45);
+}
+
+.bar,
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bar h2 {
+  font-size: 18px;
+}
+
+#pad {
+  position: relative;
+  aspect-ratio: 1;
+  margin: 12px 0;
+  border: 1px solid var(--rule-2);
+}
+
+#shape,
+#ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#ink {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.guide {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 4;
+}
+
+.glyph {
+  fill: var(--ink);
+}
+
+.ghost {
+  fill: var(--rule);
+}
+
+#editor-message {
+  min-height: 46px;
+  color: var(--muted);
+}
+
+.row .link {
+  padding: 12px 0 0;
+}
+
+.row .button {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  header {
+    justify-content: space-between;
+  }
+
+  header p {
+    flex: 1 0 100%;
+    order: 1;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+  }
+
+  #text {
+    min-height: 300px;
+  }
+
+  #status {
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+
+  #hint {
+    flex-basis: 100%;
+  }
+
+  .slider {
+    flex-basis: 100%;
+  }
+
+  .cells {
+    width: 100%;
+  }
+
+  .cells button {
+    flex: 1;
+    height: 44px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  }
+}
