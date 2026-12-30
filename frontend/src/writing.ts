@@ -125,6 +125,17 @@ function makeWords(
   return words;
 }
 
+/** A pen leaves less ink where it is pressed less. */
+function fade(color: string, amount: number): string {
+  const parts = [1, 3, 5].map((at) => {
+    const value = parseInt(color.slice(at, at + 2), 16);
+    return Math.round(value + (255 - value) * amount)
+      .toString(16)
+      .padStart(2, "0");
+  });
+  return `#${parts.join("")}`;
+}
+
 interface RowOptions extends WritingOptions {
   scale: number;
   xHeight: number;
@@ -142,10 +153,12 @@ function drawRow(
   // Without lines to follow, rows go up or down.
   const slope = wobble(ruling === "blank" ? 0.022 : 0.005);
   let drift = wobble(0.12 * xHeight);
+  let lightness = 0.12 * haste;
   const colorOf = (sign: Sign) => (sign.second ? second : ink);
 
   for (const { sign, form, x } of placed) {
     drift = drift * 0.8 + wobble(0.17 * xHeight);
+    lightness = Math.min(Math.max(lightness * 0.8 + 0.03 * haste + wobble(0.16), 0), 0.35);
     if (!form) continue;
     const angle = slope + wobble(0.09);
     const size = scale * (1 + wobble(0.17));
@@ -155,7 +168,7 @@ function drawRow(
     const foot = baseline + x * slope + drift;
     page.letters.push({
       form,
-      color: colorOf(sign),
+      color: fade(colorOf(sign), lightness),
       matrix: [cos, sin, -lean * size - sin, cos, middle - cos * form.middle, foot - sin * form.middle],
     });
   }

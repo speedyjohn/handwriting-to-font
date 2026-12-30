@@ -49,7 +49,14 @@ export class Notebook {
   constructor(private hand: Hand) {
     this.note.value = NOTES[/^(ru|kk)/.test(navigator.language) ? "ru" : "en"];
     this.restore();
-    this.form.addEventListener("input", () => this.changed());
+    this.form.addEventListener("input", (event) => {
+      const field = event.target as HTMLInputElement;
+      // People skip a row of squares, but not a line.
+      if (field.name === "ruling")
+        this.form.querySelector<HTMLInputElement>("[name=every-second]")!.checked =
+          field.value === "squares" || field.value === "dots";
+      this.changed();
+    });
     this.form.addEventListener("submit", (event) => {
       event.preventDefault();
       this.savePdf();
@@ -214,9 +221,10 @@ export class Notebook {
       for (const field of this.form.elements) {
         if (field instanceof HTMLInputElement && field.type === "checkbox")
           field.checked = field.name in saved.settings;
-        else if (field instanceof HTMLInputElement && field.type === "radio")
-          field.checked = saved.settings[field.name] === field.value;
-        else if (
+        else if (field instanceof HTMLInputElement && field.type === "radio") {
+          // A choice that no longer exists leaves the usual one.
+          if (saved.settings[field.name] === field.value) field.checked = true;
+        } else if (
           field instanceof HTMLInputElement ||
           field instanceof HTMLTextAreaElement ||
           field instanceof HTMLSelectElement

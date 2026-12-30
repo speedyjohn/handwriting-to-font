@@ -43,8 +43,8 @@ const MARGIN = 20;
 const SPINE_GAP = 7;
 const EDGE_GAP = 8;
 
-const PRINT = "#a9bfdc";
-const RED = "#e58a94";
+const PRINT = "#b1c2d9";
+const RED = "#d2717f";
 
 export interface PaperOptions {
   ruling: Ruling;

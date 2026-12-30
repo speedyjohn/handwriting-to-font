@@ -98,6 +98,16 @@ test("a hurried letter stays where a calm one would stand", () => {
   });
 });
 
+test("a pen in a hurry gets lighter in places, but never pale", () => {
+  const colors = (haste: number) => {
+    const { letters } = write("abc ".repeat(80), { ...options, haste }, metrics)[0]!;
+    return letters.map(({ color }) => parseInt(color.slice(1, 3), 16));
+  };
+  expect(new Set(colors(0))).toEqual(new Set([0]));
+  expect(new Set(colors(1)).size).toBeGreaterThan(5);
+  expect(Math.max(...colors(1))).toBeLessThan(100);
+});
+
 test("the same letter takes turns and a missing one is left blank", () => {
   const keys = write("aa?a", options, metrics)[0]!.letters.map((letter) => letter.form.key);
   expect(keys).toHaveLength(3);
