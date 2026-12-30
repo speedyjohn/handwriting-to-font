@@ -17,10 +17,14 @@
     <header>
       <h1>Handwriting to Font</h1>
       <p>Write the alphabet once on paper. Type with it forever.</p>
+      <nav aria-label="Screens">
+        <a href="#font">Font</a>
+        <a href="#notebook">Notebook</a>
+      </nav>
       <a href="https://github.com/speedyjohn/handwriting-to-font">Source</a>
     </header>
 
-    <main>
+    <main data-screen="font">
       <section id="specimen" aria-label="Try the font">
         <textarea id="text" spellcheck="false" aria-label="Text in your handwriting"></textarea>
         <p id="missing" aria-live="polite" hidden></p>
@@ -69,11 +73,16 @@
             <input id="name" type="text" placeholder="My Hand" maxlength="40" autocomplete="off" />
             <button id="save" class="button" type="submit">Download .ttf</button>
           </li>
+          <li>
+            <h2>Write notes with it</h2>
+            <p>Your text on squared or lined paper, ready to print.</p>
+            <a class="button" href="#notebook">Open the notebook</a>
+          </li>
         </ol>
       </form>
     </main>
 
-    <section id="letters">
+    <section id="letters" data-screen="font">
       <div class="heading">
         <h2>Every letter</h2>
         <p id="hint">Choose one to look at it closer or to draw it again.</p>
@@ -82,6 +91,134 @@
       </div>
       <div id="chart"></div>
     </section>
+
+    <form id="notes" data-screen="notebook" hidden>
+      <section id="desk" aria-label="The notebook">
+        <p id="no-letters" hidden>
+          There are no letters to write with yet. <a href="#font">Make them first</a>
+        </p>
+        <div id="pages"></div>
+        <div class="turner">
+          <button id="back" class="link" type="button">Previous</button>
+          <p id="page-number" aria-live="polite"></p>
+          <button id="forward" class="link" type="button">Next</button>
+        </div>
+      </section>
+
+      <div id="settings">
+        <section>
+          <div class="heading">
+            <h2><label for="note">Your text</label></h2>
+            <div class="cells" role="group" aria-label="Mark the selected words">
+              <button type="button" data-mark="# ">Heading</button>
+              <button type="button" data-mark="__">Underline</button>
+              <button type="button" data-mark="**">Second pen</button>
+            </div>
+          </div>
+          <textarea id="note" name="note" maxlength="60000" spellcheck="false"></textarea>
+          <p id="note-missing" aria-live="polite" hidden></p>
+        </section>
+
+        <fieldset>
+          <legend>Paper</legend>
+          <div class="tiles" role="radiogroup" aria-label="Lines">
+            <label
+              ><input type="radio" name="ruling" value="squares" checked /><i class="squares"></i
+              ><span>Squares</span></label
+            >
+            <label
+              ><input type="radio" name="ruling" value="lines" /><i class="lines"></i
+              ><span>Lines</span></label
+            >
+            <label
+              ><input type="radio" name="ruling" value="slanted" /><i class="slanted"></i
+              ><span>Slanted</span></label
+            >
+            <label
+              ><input type="radio" name="ruling" value="dots" /><i class="dots"></i><span>Dots</span></label
+            >
+            <label
+              ><input type="radio" name="ruling" value="blank" /><i class="blank"></i
+              ><span>Blank</span></label
+            >
+          </div>
+          <div class="cells" role="radiogroup" aria-label="Page">
+            <label><input type="radio" name="side" value="left" /><span>Left page</span></label>
+            <label><input type="radio" name="side" value="right" checked /><span>Right page</span></label>
+            <label><input type="radio" name="side" value="both" /><span>Both</span></label>
+          </div>
+          <label class="field">
+            <span>Size</span>
+            <select name="format">
+              <option value="school">School notebook, 165 x 205 mm</option>
+              <option value="a5">A5, 148 x 210 mm</option>
+              <option value="a4">A4, 210 x 297 mm</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" name="margin" checked /> Red margin</label>
+          <label class="check"><input type="checkbox" name="every-second" /> Skip every second line</label>
+          <label class="check">
+            <input type="checkbox" name="only-ink" /> Only ink, to print on real notebook paper
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hand</legend>
+          <div class="pens" role="radiogroup" aria-label="Pen">
+            <span>Pen</span>
+            <label
+              ><input type="radio" name="ink" value="#1f3a93" checked aria-label="Blue" /><i
+                style="background: #1f3a93"
+              ></i
+            ></label>
+            <label
+              ><input type="radio" name="ink" value="#4b2e83" aria-label="Violet" /><i
+                style="background: #4b2e83"
+              ></i
+            ></label>
+            <label
+              ><input type="radio" name="ink" value="#1d1d24" aria-label="Black" /><i
+                style="background: #1d1d24"
+              ></i
+            ></label>
+          </div>
+          <div class="pens" role="radiogroup" aria-label="Second pen">
+            <span>Second pen</span>
+            <label
+              ><input type="radio" name="second" value="#c4242f" checked aria-label="Red" /><i
+                style="background: #c4242f"
+              ></i
+            ></label>
+            <label
+              ><input type="radio" name="second" value="#1c7a45" aria-label="Green" /><i
+                style="background: #1c7a45"
+              ></i
+            ></label>
+            <label
+              ><input type="radio" name="second" value="#1d1d24" aria-label="Black" /><i
+                style="background: #1d1d24"
+              ></i
+            ></label>
+          </div>
+          <label class="slider">
+            <span>Letters</span>
+            <input name="letter-size" type="range" min="60" max="150" step="5" value="100" />
+            <output id="letter-size-text"></output>
+          </label>
+          <label class="slider">
+            <span>Haste</span>
+            <input name="haste" type="range" min="0" max="100" step="5" value="35" />
+            <output id="haste-text"></output>
+          </label>
+          <button id="again" class="link" type="button">Write it again, a little differently</button>
+        </fieldset>
+
+        <section class="save">
+          <button id="save-pdf" class="button primary" type="submit">Download PDF</button>
+          <button id="picture" class="button" type="button">This page as a picture</button>
+        </section>
+      </div>
+    </form>
 
     <dialog id="editor" aria-labelledby="editor-title">
       <div class="bar">

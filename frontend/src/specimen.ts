@@ -19,6 +19,11 @@ export class Specimen {
     private missing: HTMLElement,
   ) {}
 
+  /** The name of the font on the page, if there is one. */
+  get family(): string | null {
+    return this.face?.family ?? null;
+  }
+
   async wear(data: ArrayBuffer): Promise<void> {
     // A new name every time, browsers keep the old letters otherwise.
     const face = new FontFace(`hand-${++this.count}`, data);
@@ -32,6 +37,8 @@ export class Specimen {
 
   /** Back to an ordinary font, when nothing is written yet. */
   undress(): void {
+    if (this.face) document.fonts.delete(this.face);
+    this.face = null;
     this.text.style.fontFamily = PLAIN_FACE;
     this.rule();
   }
@@ -62,7 +69,7 @@ export class Specimen {
 }
 
 /** Signs that programs put in on their own look like the plain ones on the sheet. */
-const PLAIN: Record<string, string> = {
+export const PLAIN: Record<string, string> = {
   "\u2018": "'",
   "\u2019": "'",
   "\u201c": '"',

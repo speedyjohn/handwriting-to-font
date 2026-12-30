@@ -12,6 +12,19 @@ Small letters and digits have two boxes. Write each of them twice and the font t
 
 A letter that went wrong can be drawn again on the screen. With a stylus or a patient finger you can make the whole font that way, without a printer.
 
+## The notebook
+
+![A page of notes on squared paper with the settings next to it](docs/notebook.png)
+
+Type or paste a text and it is written into a notebook in your hand, ready to print.
+
+- **Squares, Lines, Slanted, Dots, Blank** - on a school notebook page (165 x 205 mm), A5 or A4
+- **Left page, Right page, Both** - the red margin is always on the outer side, with Both the text goes from page to page
+- **Heading, Underline, Second pen** - for the words you select. In the text they are `# `, `__words__` and `**words**`
+- **Haste** - from very tidy to a bit untidy
+- **Only ink** - leaves out the lines, to print on a real notebook page
+- **Download PDF** - all pages in their real size. Print them at 100%, not "fit to page"
+
 ## Running it
 
 You need Python 3.12+ and Node 20+.
@@ -46,13 +59,16 @@ Tests: `pip install -e .[dev] && pytest` in `backend`, `npm test` in `frontend`.
 5. **Spacing.** Every letter is cut into thin horizontal bands. The distance between two letters is an average over the bands where the narrow places count the most, and every pair is moved until it looks the same. What all pairs have in common becomes the margins of the letters, the rest becomes kerning.
 6. **Taking turns.** A letter switches to its second version if the same one is among the four before it. This is an OpenType rule inside the font, no program has to know about it.
 
-The server keeps nothing. Your letters are saved in your browser.
+The notebook works in the browser. It asks the browser how wide the letters of the font are and how close they stand, so the spacing is the same as in any other program. Then it places every letter itself, a bit higher or lower, turned or larger, and lets the two versions take turns. The same text and settings always give the same page, until you ask for another try. The PDF stores the outline of each letter once and only points to it, a page is about 80 KB and sharp at any size.
+
+The server keeps nothing. Your letters and notes are saved in your browser.
 
 ## Limits
 
 - separate letters only, joined-up writing doesn't fit into boxes
 - a pencil is usually too pale
 - no accented letters like é or ü yet
+- the notebook doesn't hyphenate, and it has no small digits for formulas like H2O
 - photos up to 4 MB after the browser makes them smaller, the more pixels, the cleaner the curves
 - browsers take turns by themselves, in Word you have to switch on "Use Contextual Alternates" in the font settings
 

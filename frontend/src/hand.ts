@@ -31,6 +31,10 @@ export class Hand {
     return this.glyphs.has(char + 0) || this.glyphs.has(char + 1);
   }
 
+  versions(char: string): Glyph[] {
+    return [0, 1].flatMap((version) => this.get({ char, version }) ?? []);
+  }
+
   showExample({ pen, glyphs }: Pick<Saved, "pen" | "glyphs">): void {
     this.clear();
     this.isExample = true;

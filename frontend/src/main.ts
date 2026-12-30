@@ -5,7 +5,9 @@ import { buildFont, readSheet, type Glyph } from "./api";
 import { Chart } from "./chart";
 import { Editor } from "./editor";
 import { Hand } from "./hand";
+import { Notebook } from "./notebook";
 import { readPhoto } from "./photo";
+import { saveFile } from "./save";
 import { BOXES, SHEETS } from "./sheets";
 import { SAMPLES, Specimen } from "./specimen";
 
@@ -21,6 +23,7 @@ const open = byId<HTMLButtonElement>("open");
 
 const hand = new Hand();
 const specimen = new Specimen(text, byId("missing"));
+const notebook = new Notebook(hand);
 const editor = new Editor(hand);
 const chart = new Chart(byId("chart"), (box) => editor.open(box));
 
@@ -55,11 +58,14 @@ async function refresh(note = ""): Promise<void> {
   const { signal } = request;
   if (!hand.all.length) {
     specimen.undress();
+    notebook.wear(null);
     return;
   }
   try {
     const data = await buildFont("Preview", Number(gap.value), hand.all, signal);
-    if (!signal.aborted) await specimen.wear(data);
+    if (signal.aborted) return;
+    await specimen.wear(data);
+    notebook.wear(specimen.family);
   } catch (error) {
     if (!signal.aborted) say("No preview", (error as Error).message);
   }
@@ -125,6 +131,7 @@ async function showExample(): Promise<void> {
     save.disabled = false;
     sayWhatIsThere();
     await specimen.wear(await font.arrayBuffer());
+    notebook.wear(specimen.family);
   } catch {
     say("No example", "Could not load it. Check your connection and reload the page.");
   }
@@ -145,16 +152,22 @@ async function download(): Promise<void> {
   save.disabled = true;
   try {
     const data = await buildFont(title, Number(gap.value), hand.all);
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([data], { type: "font/ttf" }));
-    link.download = `${title.replace(/[\\/:*?"<>|]/g, "")}.ttf`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    say("Saved", "Open the file to install it, then look for its name in the font list of any program.");
+    saveFile(data, "font/ttf", `${title}.ttf`);
+    say("Saved", "Open the file to install it, or go on to the notebook and write with it right here.");
   } catch (error) {
     say("Not saved", (error as Error).message);
   }
   save.disabled = false;
+}
+
+/** The address says which screen is open, so the back button works. */
+function showScreen(): void {
+  const screen = location.hash === "#notebook" ? "notebook" : "font";
+  for (const part of document.querySelectorAll<HTMLElement>("[data-screen]"))
+    part.hidden = part.dataset.screen !== screen;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("nav a"))
+    link.ariaCurrent = link.hash === `#${screen}` ? "page" : null;
+  scrollTo(0, 0);
 }
 
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-sample]"))
@@ -201,6 +214,8 @@ document.addEventListener("paste", (event) => {
   if (event.clipboardData?.files.length) void read([...event.clipboardData.files]);
 });
 
+addEventListener("hashchange", showScreen);
+showScreen();
 text.value = SAMPLES.en!;
 size.value = String(Math.round(Math.min(92, Math.max(40, innerWidth / 14))));
 showSize();
